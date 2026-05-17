@@ -1,0 +1,26 @@
+
+relax=load('relax.asc');
+open=load('open.asc');
+closed=load('closed.asc');
+right=load('right.asc');
+left=load('left.asc');
+relax=relax(1:200,:);
+open=open(1:200,:);
+closed=closed(1:200,:);
+right=right(1:200,:);
+left=left(1:200,:);
+y1=ones(200,1);
+y0=zeros(200,1);
+yrelax=[y1 y0 y0 y0 y0];
+yopen=[y0 y1 y0 y0 y0];
+yclosed=[y0 y0 y1 y0 y0];
+yright=[y0 y0 y0 y1 y0];
+yleft=[y0 y0 y0 y0 y1];
+y=[yrelax;yopen;yclosed;yright;yleft];
+x=[relax;open;closed;right;left];
+xy=[x y];
+data=xy;
+r=randperm(1000);
+data(r,:)=xy(:,1:14);
+inputs=(data(:,1:9))';
+targets=(data(:,10:14))';
